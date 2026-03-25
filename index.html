@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectForge — Makers' Dashboard</title>
+    <meta name="description" content="A comprehensive project management dashboard for makers, with timelines, calendars, tasks, and notes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon material-icons-round">auto_awesome</span>
+            <span class="brand-text">ProjectForge</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="dashboard">
+                <span class="material-icons-round">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-view="projects">
+                <span class="material-icons-round">folder_special</span>
+                <span>Projects</span>
+            </a>
+            <a href="#" class="nav-item" data-view="calendar">
+                <span class="material-icons-round">calendar_month</span>
+                <span>Calendar</span>
+            </a>
+            <a href="#" class="nav-item" data-view="timeline">
+                <span class="material-icons-round">view_timeline</span>
+                <span>Timeline</span>
+            </a>
+            <a href="#" class="nav-item" data-view="notes">
+                <span class="material-icons-round">sticky_note_2</span>
+                <span>Quick Notes</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="storage-info">
+                <span class="material-icons-round">cloud_done</span>
+                <span>Data saved locally</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <span class="material-icons-round">menu</span>
+            </button>
+            <div class="topbar-search">
+                <span class="material-icons-round">search</span>
+                <input type="text" id="globalSearch" placeholder="Search projects, tasks, notes..." autocomplete="off">
+            </div>
+            <div class="topbar-actions">
+                <button class="btn-icon" id="themeToggle" title="Toggle Theme">
+                    <span class="material-icons-round">dark_mode</span>
+                </button>
+                <button class="btn-primary" id="quickAddBtn">
+                    <span class="material-icons-round">add</span>
+                    <span>New</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ===================== DASHBOARD VIEW ===================== -->
+        <section class="view active" id="view-dashboard">
+            <div class="view-header">
+                <h1>Dashboard</h1>
+                <p class="view-subtitle" id="dashboardDate"></p>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-row" id="statsRow">
+                <div class="stat-card" data-accent="purple">
+                    <div class="stat-icon"><span class="material-icons-round">folder</span></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statProjects">0</span>
+                        <span class="stat-label">Active Projects</span>
+                    </div>
+                </div>
+                <div class="stat-card" data-accent="blue">
+                    <div class="stat-icon"><span class="material-icons-round">task_alt</span></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statTasks">0</span>
+                        <span class="stat-label">Pending Tasks</span>
+                    </div>
+                </div>
+                <div class="stat-card" data-accent="amber">
+                    <div class="stat-icon"><span class="material-icons-round">warning</span></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statOverdue">0</span>
+                        <span class="stat-label">Overdue</span>
+                    </div>
+                </div>
+                <div class="stat-card" data-accent="green">
+                    <div class="stat-icon"><span class="material-icons-round">check_circle</span></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statCompleted">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Pending Tasks Panel -->
+                <div class="panel pending-panel">
+                    <div class="panel-header">
+                        <h2><span class="material-icons-round">pending_actions</span> All Pending</h2>
+                        <select id="pendingFilter" class="filter-select">
+                            <option value="all">All Projects</option>
+                        </select>
+                    </div>
+                    <div class="panel-body" id="pendingList">
+                        <div class="empty-state">
+                            <span class="material-icons-round">inbox</span>
+                            <p>No pending tasks yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Deadlines -->
+                <div class="panel deadlines-panel">
+                    <div class="panel-header">
+                        <h2><span class="material-icons-round">event_upcoming</span> Upcoming Deadlines</h2>
+                    </div>
+                    <div class="panel-body" id="upcomingDeadlines">
+                        <div class="empty-state">
+                            <span class="material-icons-round">event_available</span>
+                            <p>No upcoming deadlines</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="panel activity-panel">
+                    <div class="panel-header">
+                        <h2><span class="material-icons-round">history</span> Recent Activity</h2>
+                    </div>
+                    <div class="panel-body" id="activityFeed">
+                        <div class="empty-state">
+                            <span class="material-icons-round">explore</span>
+                            <p>Start adding projects to see activity</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Overview -->
+                <div class="panel progress-panel">
+                    <div class="panel-header">
+                        <h2><span class="material-icons-round">donut_large</span> Progress Overview</h2>
+                    </div>
+                    <div class="panel-body" id="progressOverview">
+                        <div class="empty-state">
+                            <span class="material-icons-round">analytics</span>
+                            <p>Progress will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== PROJECTS VIEW ===================== -->
+        <section class="view" id="view-projects">
+            <div class="view-header">
+                <h1>Projects</h1>
+                <button class="btn-primary" id="addProjectBtn">
+                    <span class="material-icons-round">add</span>
+                    <span>New Project</span>
+                </button>
+            </div>
+            <div class="projects-grid" id="projectsGrid">
+                <div class="empty-state large">
+                    <span class="material-icons-round">rocket_launch</span>
+                    <h3>No projects yet</h3>
+                    <p>Create your first project to start tracking progress</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CALENDAR VIEW ===================== -->
+        <section class="view" id="view-calendar">
+            <div class="view-header">
+                <h1>Calendar</h1>
+                <div class="calendar-controls">
+                    <button class="btn-icon" id="calPrev"><span class="material-icons-round">chevron_left</span></button>
+                    <span class="calendar-month-label" id="calMonthLabel"></span>
+                    <button class="btn-icon" id="calNext"><span class="material-icons-round">chevron_right</span></button>
+                    <button class="btn-outline" id="calToday">Today</button>
+                </div>
+            </div>
+            <div class="calendar-wrapper">
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+        </section>
+
+        <!-- ===================== TIMELINE VIEW ===================== -->
+        <section class="view" id="view-timeline">
+            <div class="view-header">
+                <h1>Timeline</h1>
+                <div class="timeline-controls">
+                    <button class="btn-icon" id="tlPrev"><span class="material-icons-round">chevron_left</span></button>
+                    <span class="timeline-range-label" id="tlRangeLabel"></span>
+                    <button class="btn-icon" id="tlNext"><span class="material-icons-round">chevron_right</span></button>
+                </div>
+            </div>
+            <div class="timeline-wrapper" id="timelineWrapper">
+                <div class="empty-state large">
+                    <span class="material-icons-round">view_timeline</span>
+                    <h3>No projects to display</h3>
+                    <p>Add projects with start/end dates to see the timeline</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== NOTES VIEW ===================== -->
+        <section class="view" id="view-notes">
+            <div class="view-header">
+                <h1>Quick Notes</h1>
+                <button class="btn-primary" id="addNoteBtn">
+                    <span class="material-icons-round">add</span>
+                    <span>New Note</span>
+                </button>
+            </div>
+            <div class="notes-grid" id="notesGrid">
+                <div class="empty-state large">
+                    <span class="material-icons-round">edit_note</span>
+                    <h3>No notes yet</h3>
+                    <p>Jot down quick ideas, reminders, or thoughts</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== DETAIL SLIDE PANEL ===================== -->
+    <div class="detail-overlay" id="detailOverlay"></div>
+    <aside class="detail-panel" id="detailPanel">
+        <div class="detail-header">
+            <h2 id="detailTitle">Details</h2>
+            <button class="btn-icon" id="closeDetail"><span class="material-icons-round">close</span></button>
+        </div>
+        <div class="detail-body" id="detailBody"></div>
+    </aside>
+
+    <!-- ===================== MODAL ===================== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New</h2>
+                <button class="btn-icon modal-close" id="modalClose"><span class="material-icons-round">close</span></button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
